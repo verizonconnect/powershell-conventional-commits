@@ -16,7 +16,8 @@ function Parse-CommitSubject {
 
     if ($subjectMatch) {
         $conventialSubject.ConventionType = $Matches.type
-        $conventialSubject.Scope = (IIf $Matches.scope = '' 'undefined' $Matches.scope)
+        # The scope inside the brackets, or empty when there is none.
+        $conventialSubject.Scope = if ($Matches.scope) { $Matches.scope } else { '' }
         $conventialSubject.Breaking = $Matches.breaking -eq '!'
         $conventialSubject.Description = $Matches.description
     }

@@ -13,7 +13,9 @@ function Get-CommitLogs {
 
     $gitLogFormat = (@("%H", "%aI", "%s", "%b") -join ($LOG_FIELD_SEPARATOR)) + $LOG_COMMIT_DELIMITER;
 
-    $gitLog = Invoke-Expression "git log --reverse --format=$gitLogFormat $($From)..$($To)"
+    # No From (a component with no release tag yet): the whole history of To.
+    $range = if ($From) { "$($From)..$($To)" } else { $To }
+    $gitLog = Invoke-Expression "git log --reverse --format=$gitLogFormat $range"
 
     $gitLog = $gitLog -join "`r`n"
 
